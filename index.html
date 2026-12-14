@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team ratings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-path="project">
+<a class="skip" href="#weeks">Skip to the weekly ratings</a>
+
+<header class="bar">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Team ratings</a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="top-title">
+    <div>
+      <p class="eyebrow">Final group project</p>
+      <h1 id="top-title">Rate your <span>teammates</span></h1>
+      <p class="lede">Once a week, rate how each teammate did on the role they chose, and rate yourself too. It takes about ten minutes, and it is part of your teamwork score.</p>
+      <a class="btn big yellow" href="rate.html?week=6">Start week 6</a>
+    </div>
+    <ol class="steps" aria-label="How a rating works">
+      <li><b>Look</b><span>at the repository and the task board.</span></li>
+      <li><b>Rate</b><span>four things, from 1 to 4.</span></li>
+      <li><b>Say</b><span>one thing done well and one thing that would help.</span></li>
+      <li><b>Submit</b><span>and turn in the Word file.</span></li>
+    </ol>
+  </section>
+
+  <section class="picker" id="weeks" aria-labelledby="pick-title">
+    <h2 id="pick-title">Pick a week</h2>
+    <ul class="paths" id="week-list"></ul>
+  </section>
+
+  <section class="picker" aria-labelledby="fair-title">
+    <h2 id="fair-title">What your ratings are used for</h2>
+    <ul class="plain">
+      <li>Your teacher reads every rating. Your teammates never see who rated them or what you wrote.</li>
+      <li>The ratings count toward Peer review and Balanced contribution in your teamwork score (30 points). Your teacher also checks them against the GitHub commit history.</li>
+      <li>Honest ratings earn full credit for you. A rating that is much higher or lower than the evidence shows loses points, whoever it is about.</li>
+      <li>If something is wrong that your teacher needs to know now, use the private note on the rating, and talk to your teacher in person too.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Your draft is saved on your own computer until you submit. If Submit is not available, turn in your ratings through Google Classroom.</span>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var list = document.getElementById("week-list");
+  window.PEER_DATA.weeks.forEach(function (w) {
+    var li = document.createElement("li");
+    li.innerHTML = '<h3></h3><p></p><span class="chip"></span><div class="card-actions"><a class="btn primary"></a></div>';
+    li.querySelector("h3").textContent = "Week " + w.week;
+    li.querySelector("p").textContent = w.name;
+    li.querySelector(".chip").textContent = "Due " + w.due.toLowerCase();
+    var a = li.querySelector("a");
+    a.href = "rate.html?week=" + w.week;
+    a.textContent = "Rate week " + w.week;
+    list.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>
