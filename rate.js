@@ -87,9 +87,9 @@
     });
 
     var well = el("textarea", { id: id + "-well", rows: "3" });
-    body.appendChild(field(self ? "One thing you did well this week" : "One thing they did well this week", "Be specific: name a file, a scene, or a day.", well, id + "-well"));
+    body.appendChild(field(self ? "One thing you did well on this project" : "One thing they did well on this project", "Be specific: name a file, a scene, or a day.", well, id + "-well"));
     var help = el("textarea", { id: id + "-help", rows: "3" });
-    body.appendChild(field(self ? "One thing you will do better next week" : "One thing that would help the team", "Kind and specific. Say what would help, not what is wrong with them.", help, id + "-help"));
+    body.appendChild(field(self ? "One thing you would do differently next time" : "One thing that would have helped the team", "Kind and specific. Say what would help, not what is wrong with them.", help, id + "-help"));
     var priv = el("textarea", { id: id + "-private", rows: "2" });
     body.appendChild(field("Private note to your teacher (optional)", "Only your teacher reads this.", priv, id + "-private"));
 
@@ -117,7 +117,7 @@
     if (!role) { look.hidden = true; return; }
     look.hidden = false;
     look.innerHTML = "";
-    look.appendChild(el("strong", { text: "What to look for in week " + week }));
+    look.appendChild(el("strong", { text: "What to look at" }));
     look.appendChild(document.createTextNode(role.look[String(week)]));
   }
 
@@ -183,6 +183,7 @@
 
   function renderTrack() {
     var list = $("track");
+    if (!list) return;
     list.innerHTML = "";
     D.weeks.forEach(function (w) {
       var saved = load("week" + w.week);
@@ -204,8 +205,8 @@
 
   function renderWeek() {
     var w = weekInfo(week);
-    document.title = "Team ratings, week " + week;
-    $("heading").textContent = "Week " + week + " team ratings";
+    document.title = "Final team ratings";
+    $("heading").textContent = "Final team ratings";
     $("focus").textContent = w.name;
     $("due").textContent = w.due;
     var key = $("scale-key");
@@ -261,7 +262,7 @@
       ratings: d.people.map(function (p, i) {
         var role = roleInfo(p.role);
         return { ratee: p.name, self: i === 0, role: p.role, roleName: role ? role.name : "",
-          deliverable: p.scores.deliverable, quality: p.scores.quality, reliability: p.scores.reliability, teamwork: p.scores.teamwork,
+          overall: p.scores.overall,
           well: p.well, help: p.help, priv: p.priv };
       })
     };
@@ -325,8 +326,8 @@
 
   function buildDocx() {
     var pl = buildPayload(), w = weekInfo(week);
-    var body = '<w:p><w:pPr><w:spacing w:after="80"/></w:pPr>' + runs("Weekly Team Ratings", { bold: true, size: 40 }) + "</w:p>" +
-      '<w:p><w:pPr><w:spacing w:after="200"/></w:pPr>' + runs("Week " + week + ": " + w.name + " (due " + w.due.toLowerCase() + ")", { size: 26, color: "4A516A" }) + "</w:p>" +
+    var body = '<w:p><w:pPr><w:spacing w:after="80"/></w:pPr>' + runs("Final Team Ratings", { bold: true, size: 40 }) + "</w:p>" +
+      '<w:p><w:pPr><w:spacing w:after="200"/></w:pPr>' + runs("Final group project (due " + w.due.toLowerCase() + ")", { size: 26, color: "4A516A" }) + "</w:p>" +
       table([["Rater", pl.name], ["Class period", pl.period], ["Class code", pl.code], ["Team", pl.team]]);
     pl.ratings.forEach(function (r) {
       var rows = [
@@ -334,7 +335,7 @@
       ];
       D.criteria.forEach(function (c) { rows.push([c.label, scaleLabel(r[c.id])]); });
       rows.push(["One thing done well", r.well]);
-      rows.push([r.self ? "One thing to do better" : "One thing that would help", r.help]);
+      rows.push([r.self ? "One thing to do differently" : "One thing that would have helped", r.help]);
       if (r.priv) rows.push(["Private note to teacher", r.priv]);
       body += table(rows);
     });
@@ -353,7 +354,7 @@
   function downloadDocx() {
     var d = readForm();
     var safe = d.name.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "student";
-    var fileName = safe + "-week" + week + "-team-ratings.docx";
+    var fileName = safe + "-final-team-ratings.docx";
     var url = URL.createObjectURL(buildDocx());
     var a = document.createElement("a");
     a.href = url; a.download = fileName;
@@ -364,7 +365,7 @@
   }
 
   function turnInReminder(fileName) {
-    return "Now turn in your Word file (" + fileName + "): open the Week " + week + " team ratings in Google Classroom and attach it. Your ratings are not finished until you do.";
+    return "Now turn in your Word file (" + fileName + "): open the Final team ratings in Google Classroom and attach it. Your ratings are not finished until you do.";
   }
 
   function submitRatings() {
@@ -425,7 +426,7 @@
       restorePeople(d);
       saveDraft();
     });
-    $("track").addEventListener("click", function (e) {
+    if ($("track")) $("track").addEventListener("click", function (e) {
       var a = e.target.closest("a");
       if (!a) return;
       e.preventDefault();
@@ -435,9 +436,9 @@
       renderWeek();
     });
     $("clear").addEventListener("click", function () {
-      if (!window.confirm("Clear everything you wrote for this week on this computer?")) return;
+      if (!window.confirm("Clear everything you wrote on this computer?")) return;
       remove("week" + week); remove("week" + week + ":sent"); remove("week" + week + ":file");
-      fillForm(); renderTrack(); say("This week was cleared.");
+      fillForm(); renderTrack(); say("The form was cleared.");
     });
     renderWeek();
   }

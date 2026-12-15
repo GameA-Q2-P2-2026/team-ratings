@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-path="project">
-<a class="skip" href="#weeks">Skip to the weekly ratings</a>
+<a class="skip" href="#weeks">Skip to the rating</a>
 
 <header class="bar">
   <a class="brand" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Team ratings</a>
@@ -18,19 +18,19 @@
     <div>
       <p class="eyebrow">Final group project</p>
       <h1 id="top-title">Rate your <span>teammates</span></h1>
-      <p class="lede">Once a week, rate how each teammate did on the role they chose, and rate yourself too. It takes about ten minutes, and it is part of your teamwork score.</p>
-      <a class="btn big yellow" href="rate.html?week=6">Start week 6</a>
+      <p class="lede">At the end of the project, give each teammate one rating for how well they contributed overall, and rate yourself too. It takes about ten minutes, and it is part of your teamwork score.</p>
+      <a class="btn big yellow" href="rate.html">Start the final ratings</a>
     </div>
     <ol class="steps" aria-label="How a rating works">
       <li><b>Look</b><span>at the repository and the task board.</span></li>
-      <li><b>Rate</b><span>four things, from 1 to 4.</span></li>
+      <li><b>Rate</b><span>overall contribution, from 1 to 4.</span></li>
       <li><b>Say</b><span>one thing done well and one thing that would help.</span></li>
       <li><b>Submit</b><span>and turn in the Word file.</span></li>
     </ol>
   </section>
 
   <section class="picker" id="weeks" aria-labelledby="pick-title">
-    <h2 id="pick-title">Pick a week</h2>
+    <h2 id="pick-title">When it is due</h2>
     <ul class="paths" id="week-list"></ul>
   </section>
 
@@ -56,12 +56,12 @@
   window.PEER_DATA.weeks.forEach(function (w) {
     var li = document.createElement("li");
     li.innerHTML = '<h3></h3><p></p><span class="chip"></span><div class="card-actions"><a class="btn primary"></a></div>';
-    li.querySelector("h3").textContent = "Week " + w.week;
+    li.querySelector("h3").textContent = "Final ratings";
     li.querySelector("p").textContent = w.name;
     li.querySelector(".chip").textContent = "Due " + w.due.toLowerCase();
     var a = li.querySelector("a");
-    a.href = "rate.html?week=" + w.week;
-    a.textContent = "Rate week " + w.week;
+    a.href = "rate.html";
+    a.textContent = "Rate your team";
     list.appendChild(li);
   });
 })();

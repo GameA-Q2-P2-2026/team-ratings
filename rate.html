@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weekly team ratings</title>
+<title>Final team ratings</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-path="project">
@@ -15,17 +15,14 @@
 </header>
 
 <div class="stage">
-  <h1 id="heading">Weekly team ratings</h1>
-  <nav aria-label="Weeks">
-    <ol id="track" class="track"></ol>
-  </nav>
+  <h1 id="heading">Final team ratings</h1>
 </div>
 
 <main class="layout">
-  <aside class="brief" aria-label="This week">
-    <h2>This week</h2>
+  <aside class="brief" aria-label="About this rating">
+    <h2>About this rating</h2>
     <dl>
-      <dt>Focus</dt>
+      <dt>Rating</dt>
       <dd id="focus"></dd>
       <dt>Due</dt>
       <dd id="due"></dd>
@@ -33,8 +30,9 @@
     <div class="how">
       <strong>How to rate fairly</strong>
       <ol>
-        <li>Rate the work, not the person. Look at the repository commits and the task board, not just your memory.</li>
-        <li>Use the whole scale. A 3 means they did what was needed.</li>
+        <li>Give one rating for how well each person contributed to the whole project. Rate the work, not the person.</li>
+        <li>Look at the repository commits and the task board, not just your memory.</li>
+        <li>Use the whole scale. A 3 means they contributed what the team needed.</li>
         <li>Be specific in your comments. Name a file, a scene, or a day.</li>
         <li>Your teammates never see your ratings. Your teacher does.</li>
       </ol>
@@ -73,7 +71,7 @@
 
     <section class="section" aria-labelledby="s2">
       <h2 id="s2"><span class="n" aria-hidden="true">2</span>Rate your team</h2>
-      <p class="hint">Rate yourself first, then each teammate on the role they chose. Use first name and last initial for teammates, the same way they write their own name.</p>
+      <p class="hint">Rate yourself first, then each teammate on how well they contributed overall in the role they chose. Use first name and last initial for teammates, the same way they write their own name.</p>
       <div id="people"></div>
       <p class="add-row"><button type="button" id="add">Add a teammate</button></p>
     </section>
@@ -84,8 +82,8 @@
       <button type="button" id="submit" class="primary">Submit ratings</button>
       <a class="button" href="https://classroom.google.com" target="_blank" rel="noopener">Google Classroom</a>
     </div>
-    <p class="note">Your answers are saved in this browser, on this computer, until you submit. Press Submit to download your ratings as a Word file, then turn that file in on Google Classroom. If your teacher has turned on online submit, Submit also sends your ratings to your teacher. On a shared computer, clear the week after you turn it in.</p>
-    <p class="clear-row"><button type="button" id="clear" class="quiet">Clear this week</button></p>
+    <p class="note">Your answers are saved in this browser, on this computer, until you submit. Press Submit to download your ratings as a Word file, then turn that file in on Google Classroom. If your teacher has turned on online submit, Submit also sends your ratings to your teacher. On a shared computer, clear the form after you turn it in.</p>
+    <p class="clear-row"><button type="button" id="clear" class="quiet">Clear this form</button></p>
   </form>
 </main>
 <div class="page-end"></div>
