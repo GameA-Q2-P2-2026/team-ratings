@@ -4,7 +4,7 @@
   var D = window.PEER_DATA;
   var CFG = window.PEER_CONFIG || {};
   var PREFIX = "gdpr:v1:";
-  var MAX_TEAMMATES = 3;
+  var MAX_TEAMMATES = 30; // generous ceiling so the page stays usable
 
   var $ = function (id) { return document.getElementById(id); };
 

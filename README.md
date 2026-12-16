@@ -12,6 +12,6 @@ A small static site where each team member rates themselves and their teammates 
 - `config.js`: `submitUrl` only.
 
 ## How students use it
-Fill in their own name, period, class code and team, rate themselves and up to three teammates (one overall 1-4 rating of how well they contributed across the whole project, plus specific comments), then press Submit. Drafts are saved in the browser. If online submit is off or fails, a Word file downloads to turn in on Google Classroom.
+Fill in their own name, period, class code and team, rate themselves and as many teammates as they need (one overall 1-4 rating of how well they contributed across the whole project, plus specific comments), then press Submit. Drafts are saved in the browser. If online submit is off or fails, a Word file downloads to turn in on Google Classroom.
 
 Teammates never see each other's ratings. Only the teacher does.
